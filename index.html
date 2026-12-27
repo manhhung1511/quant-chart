@@ -20,9 +20,14 @@
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
   // Trang tĩnh: chỉ nhúng widget chính thức của TradingView. Không có token hay dữ liệu riêng tư nào.
+  var UPC = "#c8c8c8", DNC = "#5f5f5f";
   var TF = [["15m", "15"], ["1h", "60"], ["4h", "240"], ["1D", "D"], ["1W", "W"]];
   var ok = TF.map(function (t) { return t[1]; });
-  var q = new URLSearchParams(location.search).get("i");
+  // khung nến: ?i=60 (link thường) hoặc startapp=60 (Mini App mở từ link t.me trong group)
+  var tg = window.Telegram && Telegram.WebApp;
+  var q = new URLSearchParams(location.search).get("i") ||
+          (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ||
+          new URLSearchParams(location.search).get("tgWebAppStartParam");
   var cur = ok.indexOf(q) >= 0 ? q : "60";
 
   function draw(iv) {
@@ -35,6 +40,13 @@
       toolbar_bg: "#1e1e1e", hide_top_toolbar: false, hide_side_toolbar: false, allow_symbol_change: true,
       withdateranges: true, save_image: true,
       backgroundColor: "#1e1e1e", gridColor: "rgba(255,255,255,0.06)",
+      // nến xám: tăng = xám sáng, giảm = xám đậm
+      overrides: {
+        "mainSeriesProperties.candleStyle.upColor": UPC, "mainSeriesProperties.candleStyle.downColor": DNC,
+        "mainSeriesProperties.candleStyle.borderUpColor": UPC, "mainSeriesProperties.candleStyle.borderDownColor": DNC,
+        "mainSeriesProperties.candleStyle.wickUpColor": UPC, "mainSeriesProperties.candleStyle.wickDownColor": DNC
+      },
+      studies_overrides: { "volume.volume.color.0": DNC, "volume.volume.color.1": UPC },
       studies: ["MAExp@tv-basicstudies", "RSI@tv-basicstudies"]
     });
   }
@@ -45,7 +57,10 @@
     b.onclick = function () { draw(t[1]); };
     document.getElementById("bar").appendChild(b);
   });
-  if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
+  if (tg) {
+    tg.ready(); tg.expand();
+    try { tg.setHeaderColor("#1e1e1e"); tg.setBackgroundColor("#1e1e1e"); } catch (e) {}
+  }
   draw(cur);
 </script>
 </body>
