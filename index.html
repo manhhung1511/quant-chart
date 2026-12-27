@@ -6,9 +6,9 @@
 <title>BTC · Chart tương tác</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  html, body { margin: 0; height: 100%; background: #131722; overflow: hidden; }
-  #bar { display: flex; gap: 6px; padding: 6px 8px; background: #131722; border-bottom: 1px solid #2a2e39; }
-  #bar button { flex: 1; padding: 7px 0; border: 0; border-radius: 6px; background: #2a2e39; color: #d1d4dc;
+  html, body { margin: 0; height: 100%; background: #1e1e1e; overflow: hidden; }
+  #bar { display: flex; gap: 6px; padding: 6px 8px; background: #1e1e1e; border-bottom: 1px solid #333333; }
+  #bar button { flex: 1; padding: 7px 0; border: 0; border-radius: 6px; background: #333333; color: #d4d4d4;
                 font: 600 13px -apple-system, system-ui, sans-serif; }
   #bar button.on { background: #2962ff; color: #fff; }
   #tv { position: absolute; top: 44px; left: 0; right: 0; bottom: 0; }
@@ -32,8 +32,9 @@
     new TradingView.widget({
       container_id: "tvc", autosize: true, symbol: "BINANCE:BTCUSDT", interval: iv,
       timezone: "Asia/Ho_Chi_Minh", theme: "dark", style: "1", locale: "vi_VN",
-      toolbar_bg: "#131722", hide_top_toolbar: false, hide_side_toolbar: false, allow_symbol_change: true,
+      toolbar_bg: "#1e1e1e", hide_top_toolbar: false, hide_side_toolbar: false, allow_symbol_change: true,
       withdateranges: true, save_image: true,
+      backgroundColor: "#1e1e1e", gridColor: "rgba(255,255,255,0.06)",
       studies: ["MAExp@tv-basicstudies", "RSI@tv-basicstudies"]
     });
   }
